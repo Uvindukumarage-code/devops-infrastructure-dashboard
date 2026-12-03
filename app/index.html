@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfraWatch | System Status Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>InfraWatch Monitoring</h1>
+        <span id="last-updated">Last updated: Just now</span>
+    </header>
+
+    <main>
+        <!-- 1. Overview Cards -->
+        <section class="overview-grid">
+            <div class="card">
+                <h3>Total Servers</h3>
+                <p id="total-servers">4</p>
+            </div>
+            <div class="card">
+                <h3>Online</h3>
+                <p id="online-servers" class="status-ok">3</p>
+            </div>
+            <div class="card">
+                <h3>Offline</h3>
+                <p id="offline-servers" class="status-err">1</p>
+            </div>
+            <div class="card">
+                <h3>Avg CPU Load</h3>
+                <p id="avg-cpu">42%</p>
+            </div>
+        </section>
+
+        <!-- 2. Server Fleet Table -->
+        <section class="panel">
+            <h2>Server Fleet Status</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hostname</th>
+                        <th>IP Address</th>
+                        <th>OS</th>
+                        <th>CPU / RAM</th>
+                        <th>Uptime</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="server-table-body">
+                    <!-- Populated dynamically by script.js -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. Core Services & Activity Logs -->
+        <div class="bottom-grid">
+            <section class="panel">
+                <h2>Core Services</h2>
+                <ul id="service-list">
+                    <!-- Populated dynamically by script.js -->
+                </ul>
+            </section>
+
+            <section class="panel">
+                <h2>System Activity Logs</h2>
+                <div id="activity-logs" class="log-box">
+                    <!-- Populated dynamically by script.js -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
