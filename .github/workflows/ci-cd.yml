@@ -10,6 +10,9 @@ permissions:
   contents: read
   packages: write
 
+env:
+  IMAGE_NAME: ghcr.io/uvindukumarage-code/infrawatch-dashboard
+
 jobs:
   build-test-scan-push:
     runs-on: ubuntu-latest
@@ -35,13 +38,13 @@ jobs:
         with:
           context: .
           load: true
-          tags: ghcr.io/${{ github.repository_owner }}/infrawatch-dashboard:latest
+          tags: ${{ env.IMAGE_NAME }}:latest
 
       # 5. Scan the built image for CRITICAL vulnerabilities with Trivy
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/infrawatch-dashboard:latest
+          image-ref: ${{ env.IMAGE_NAME }}:latest
           format: table
           exit-code: "1"
           ignore-unfixed: true
@@ -64,5 +67,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/infrawatch-dashboard:latest
-            ghcr.io/${{ github.repository_owner }}/infrawatch-dashboard:${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
